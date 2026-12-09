@@ -1,0 +1,1512 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+/* ===========================
+   1. THEME VARIABLES
+   =========================== */
+:root {
+    --rose-primary: #cf4f76;
+    --rose-dark: #9e3354;
+    --rose-light: #ff85a9;
+    --rose-soft: rgba(207, 79, 118, 0.15);
+    --rose-glow: rgba(207, 79, 118, 0.38);
+    --ivory: #FFFDF7;
+    --surface-panel: rgba(255, 246, 249, 0.80);
+    --surface-card: rgba(255, 255, 255, 0.78);
+    --surface-input: rgba(255, 255, 255, 0.90);
+    --surface-dropdown: rgba(255, 245, 248, 0.97);
+    --surface-dropdown-hover: rgba(207, 79, 118, 0.14);
+    --text-dropdown-hover: #9e3354;
+    --border-glass: rgba(255, 255, 255, 0.75);
+    --border-rose: rgba(207, 79, 118, 0.28);
+    --text-main: #2a0d17;
+    --text-muted: #6e3b4d;
+    --dossier-accent: #cf4f76;
+    --dossier-glow: rgba(207, 79, 118, 0.36);
+    --bg-px: 0px;
+    --bg-py: 0px;
+    --silk-pos: center 30%;
+    --silk-zoom: 1;
+    --velvet-pos: center 30%;
+    --velvet-zoom: 1;
+    --logo-height: 38px;
+    --portrait-pos: center 12%;
+    --a11y-filter: hue-rotate(115deg) saturate(1.15) brightness(0.96);
+}
+
+body.celoe-velvet-dark {
+    --surface-panel: rgba(26, 10, 17, 0.80);
+    --surface-card: rgba(42, 16, 28, 0.76);
+    --surface-input: rgba(52, 20, 35, 0.90);
+    --surface-dropdown: rgba(26, 10, 17, 0.97);
+    --surface-dropdown-hover: rgba(207, 79, 118, 0.28);
+    --text-dropdown-hover: #ff85a9;
+    --border-glass: rgba(255, 182, 205, 0.24);
+    --border-rose: rgba(207, 79, 118, 0.45);
+    --text-main: #FFFDF7;
+    --text-muted: #FFFDF7;
+}
+
+/* ===========================
+   2. CINEMATIC WALLPAPER LAYERS & DEPTH PARALLAX
+   =========================== */
+#celoe-wallpaper-stage {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+    background-color: #16070d;
+}
+
+#page, #page-footer {
+    position: relative;
+    z-index: 1;
+}
+
+.celoe-bg-layer {
+    position: absolute;
+    inset: -24px;
+    background-size: cover;
+    background-repeat: no-repeat;
+    transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                filter 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, transform, filter;
+}
+
+#celoe-bg-silk {
+    background-image: linear-gradient(180deg, rgba(24, 8, 15, 0.36) 0%, rgba(24, 8, 15, 0.14) 45%, rgba(24, 8, 15, 0.46) 100%), var(--wallpaper-silk);
+    background-position: var(--silk-pos);
+    opacity: 1;
+    transform: translate3d(var(--bg-px), var(--bg-py), 0) scale(calc(var(--silk-zoom) + 0.03));
+    filter: blur(0px);
+}
+
+#celoe-bg-velvet {
+    background-image: linear-gradient(180deg, rgba(16, 5, 10, 0.56) 0%, rgba(16, 5, 10, 0.32) 45%, rgba(16, 5, 10, 0.66) 100%), var(--wallpaper-velvet);
+    background-position: var(--velvet-pos);
+    opacity: 0;
+    transform: translate3d(var(--bg-px), var(--bg-py), 0) scale(calc(var(--velvet-zoom) + 0.08));
+    filter: blur(10px);
+}
+
+body.celoe-velvet-dark #celoe-bg-silk {
+    opacity: 0;
+    transform: translate3d(var(--bg-px), var(--bg-py), 0) scale(calc(var(--silk-zoom) + 0.07));
+    filter: blur(8px);
+}
+
+body.celoe-velvet-dark #celoe-bg-velvet {
+    opacity: 1;
+    transform: translate3d(var(--bg-px), var(--bg-py), 0) scale(calc(var(--velvet-zoom) + 0.03));
+    filter: blur(0px);
+}
+
+#celoe-firefly-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.85;
+    transition: opacity 0.4s ease;
+}
+
+body.celoe-no-fireflies #celoe-firefly-canvas {
+    opacity: 0 !important;
+}
+
+/* ===========================
+   2B. GLASS CURSOR TRAIL RING
+   =========================== */
+#celoe-cursor-ring,
+#celoe-cursor-dot {
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 9998;
+    border-radius: 50%;
+    transform: translate3d(-100px, -100px, 0);
+    transition: opacity 0.3s ease, width 0.22s ease, height 0.22s ease, border-color 0.25s ease, background 0.25s ease;
+}
+
+#celoe-cursor-ring {
+    width: 32px;
+    height: 32px;
+    margin-left: -16px;
+    margin-top: -16px;
+    border: 1.5px solid rgba(255, 133, 169, 0.75);
+    background: radial-gradient(circle, rgba(255, 133, 169, 0.14) 0%, rgba(207, 79, 118, 0.03) 70%, transparent 100%);
+    box-shadow: 0 0 14px rgba(207, 79, 118, 0.32), inset 0 0 8px rgba(255, 253, 247, 0.25);
+    backdrop-filter: blur(1px);
+}
+
+#celoe-cursor-ring.hovering {
+    width: 46px;
+    height: 46px;
+    margin-left: -23px;
+    margin-top: -23px;
+    border-color: #FFFDF7;
+    background: radial-gradient(circle, rgba(207, 79, 118, 0.24) 0%, transparent 75%);
+    box-shadow: 0 0 20px rgba(255, 133, 169, 0.55);
+}
+
+#celoe-cursor-dot {
+    width: 6px;
+    height: 6px;
+    margin-left: -3px;
+    margin-top: -3px;
+    background: #ff85a9;
+    box-shadow: 0 0 8px #ff85a9;
+}
+
+body.celoe-no-cursor-trail #celoe-cursor-ring,
+body.celoe-no-cursor-trail #celoe-cursor-dot {
+    display: none !important;
+}
+
+@media (hover: none) and (pointer: coarse) {
+    #celoe-cursor-ring,
+    #celoe-cursor-dot {
+        display: none !important;
+    }
+}
+
+/* ===========================
+   3. GLOBAL, TYPOGRAPHY & MOTION
+   =========================== */
+@keyframes celoeFadeUp {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes hollowPulse {
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.55), 0 6px 18px rgba(190, 18, 60, 0.35);
+        border-color: rgba(253, 164, 175, 0.85);
+    }
+    50% {
+        box-shadow: 0 0 0 6px rgba(244, 63, 94, 0), 0 8px 24px rgba(244, 63, 94, 0.6);
+        border-color: #ffe4e6;
+    }
+}
+
+@keyframes radioWave {
+    0%, 100% { transform: scaleY(0.35); }
+    50% { transform: scaleY(1); }
+}
+
+@keyframes kamanosukeFloat {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-5px) rotate(-2deg); }
+}
+
+@keyframes kamanosukeBounce {
+    0% { transform: scale(1); }
+    35% { transform: scale(0.86) rotate(6deg); }
+    70% { transform: scale(1.1) rotate(-4deg); }
+    100% { transform: scale(1) rotate(0deg); }
+}
+
+@keyframes celoePetalFall {
+    0% { opacity: 0; transform: translate3d(0, -16px, 0) rotate(0deg) scale(0.75); }
+    12% { opacity: 0.95; }
+    85% { opacity: 0.85; }
+    100% { opacity: 0; transform: translate3d(var(--drift-x, 45px), 102vh, 0) rotate(var(--spin-deg, 320deg)) scale(1.05); }
+}
+
+body, html, #page, #page-wrapper, #region-main, #region-main-box, #page-content, .region-main-content {
+    background: transparent !important;
+    background-color: transparent !important;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
+    -webkit-font-smoothing: antialiased;
+}
+
+#page {
+    padding-top: 80px !important;
+    margin-top: 0 !important;
+}
+
+::-webkit-scrollbar { width: 7px; height: 7px; }
+::-webkit-scrollbar-track { background: rgba(24, 8, 15, 0.45); }
+::-webkit-scrollbar-thumb { background: linear-gradient(180deg, var(--rose-primary), var(--rose-dark)); border-radius: 999px; }
+
+/* ===========================
+   4. EDITORIAL GLASS NAVBAR & CUSTOM LOGO
+   =========================== */
+.navbar.fixed-top {
+    background: rgba(26, 9, 17, 0.68) !important;
+    backdrop-filter: blur(16px) saturate(145%) !important;
+    -webkit-backdrop-filter: blur(16px) saturate(145%) !important;
+    border-bottom: 1px solid rgba(255, 192, 211, 0.26) !important;
+    box-shadow: 0 6px 28px rgba(18, 5, 11, 0.28) !important;
+    opacity: 0.92;
+    transition: opacity 0.3s cubic-bezier(0.22, 1, 0.36, 1), background 0.3s ease, box-shadow 0.3s ease;
+}
+
+body.celoe-velvet-dark .navbar.fixed-top {
+    background: rgba(20, 7, 13, 0.56) !important;
+    opacity: 0.86;
+}
+
+.navbar.fixed-top:hover,
+.navbar.fixed-top:focus-within {
+    opacity: 1 !important;
+    background: rgba(22, 7, 14, 0.92) !important;
+    box-shadow: 0 10px 34px rgba(18, 5, 11, 0.45) !important;
+}
+
+.sub-nav, .navbar-brand, .primary-navigation, .usermenu-wrapper,
+.navbar-nav, .moremenu, .nav-item, .navbar-toggler-wrapper {
+    background: transparent !important;
+    box-shadow: none !important;
+    border: none !important;
+}
+
+.navbar-brand img,
+.navbar .logo img,
+img.celoe-custom-logo {
+    background: transparent !important;
+    padding: 0 !important;
+    border-radius: 10px !important;
+    height: var(--logo-height) !important;
+    max-height: var(--logo-height) !important;
+    width: auto !important;
+    object-fit: contain !important;
+    filter: drop-shadow(0 2px 8px rgba(207, 79, 118, 0.45)) !important;
+    transition: transform 0.25s ease, filter 0.25s ease !important;
+}
+
+.navbar-brand:hover img,
+img.celoe-custom-logo:hover {
+    transform: scale(1.06) !important;
+    filter: drop-shadow(0 4px 12px rgba(255, 133, 169, 0.7)) !important;
+}
+
+.navbar .nav-link, .navbar .dropdown-toggle, .navbar .userbutton .usertext,
+.navbar-brand, .navbar-brand span, .navbar-brand div, .sub-nav a,
+.navbar .edw-icon, .navbar .icon, .navbar .fa, .navbar .btn i {
+    color: var(--ivory) !important;
+    text-shadow: 0 1px 8px rgba(14, 4, 9, 0.85) !important;
+    font-weight: 600 !important;
+}
+
+.primary-navigation .navigation > .nav-item > .nav-link:not(.active) {
+    background: rgba(255, 255, 255, 0.08) !important;
+    border: 1px solid rgba(255, 198, 216, 0.16) !important;
+    border-radius: 999px !important;
+    padding: 6px 14px !important;
+    margin: 0 2px !important;
+    transition: background 0.2s ease, border-color 0.2s ease !important;
+}
+
+.primary-navigation .navigation > .nav-item > .nav-link:not(.active):hover {
+    background: rgba(207, 79, 118, 0.26) !important;
+    border-color: rgba(255, 198, 216, 0.42) !important;
+}
+
+.navbar .catselector-menu,
+.navbar .dropdown-toggle[aria-label*="Categories"],
+.navbar .nav-item.dropdown .nav-link {
+    background: rgba(255, 255, 255, 0.14) !important;
+    border: 1px solid rgba(255, 192, 211, 0.32) !important;
+    border-radius: 999px !important;
+    padding: 6px 15px !important;
+}
+
+.navbar .catselector-menu:hover,
+.navbar .catselector-menu.show,
+.navbar .nav-item.dropdown.show > .nav-link,
+.navbar .dropdown-toggle[aria-expanded="true"] {
+    background: rgba(207, 79, 118, 0.36) !important;
+    border-color: var(--rose-light) !important;
+    color: var(--ivory) !important;
+}
+
+.navbar .nav-link.active,
+.primary-navigation .navigation .nav-link.active {
+    background: linear-gradient(135deg, var(--rose-primary), var(--rose-dark)) !important;
+    color: var(--ivory) !important;
+    border-radius: 999px !important;
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+    box-shadow: 0 4px 16px var(--rose-glow) !important;
+}
+
+.divider, .vr { display: none !important; }
+
+/* ===========================
+   4B. ADAPTIVE NAVBAR DROPDOWNS & ROSE SCROLLBAR
+   =========================== */
+.navbar .dropdown-menu,
+.navbar .catselector-menu .dropdown-menu,
+.navbar .usermenu .dropdown-menu,
+.navbar #user-action-menu,
+.navbar .popover-region-container,
+.navbar .moremenu .dropdown-menu {
+    background: var(--surface-dropdown) !important;
+    background-color: var(--surface-dropdown) !important;
+    backdrop-filter: blur(22px) saturate(145%) !important;
+    -webkit-backdrop-filter: blur(22px) saturate(145%) !important;
+    border: 1px solid var(--border-rose) !important;
+    border-radius: 18px !important;
+    box-shadow: 0 16px 40px rgba(20, 6, 12, 0.34) !important;
+    padding: 8px !important;
+    margin-top: 8px !important;
+    color: var(--text-main) !important;
+}
+
+.navbar .dropdown-menu,
+.navbar .dropdown-menu *,
+.navbar .catselector-menu,
+.navbar .catselector-menu *,
+.navbar .popover-region-content-container {
+    scrollbar-width: thin !important;
+    scrollbar-color: var(--rose-primary) transparent !important;
+}
+
+.navbar .dropdown-menu ul,
+.navbar .dropdown-menu li,
+.navbar .dropdown-menu div,
+.navbar .catselector-menu ul,
+.navbar .catselector-menu li,
+.navbar .catselector-menu div,
+.navbar .popover-region-container div,
+.navbar .popover-region-header-container,
+.navbar .popover-region-content-container,
+.navbar .popover-region-footer-container {
+    background: transparent !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+}
+
+.navbar .dropdown-divider,
+.navbar .popover-region-header-container,
+.navbar .popover-region-footer-container {
+    border-color: var(--border-rose) !important;
+}
+
+.navbar .dropdown-menu *,
+.navbar .catselector-menu .dropdown-menu *,
+.navbar .popover-region-container * {
+    color: var(--text-main) !important;
+    text-shadow: none !important;
+}
+
+.navbar .dropdown-menu .icon,
+.navbar .dropdown-menu .fa,
+.navbar .dropdown-menu .edw-icon,
+.navbar .dropdown-menu i,
+.navbar .popover-region-container i {
+    color: var(--rose-primary) !important;
+    text-shadow: none !important;
+}
+
+.navbar .dropdown-menu button,
+.navbar .dropdown-menu .btn,
+.navbar .catselector-menu .dropdown-menu button,
+.navbar .catselector-menu .dropdown-menu [data-toggle="collapse"] {
+    background: var(--rose-soft) !important;
+    border: 1px solid var(--border-rose) !important;
+    border-radius: 8px !important;
+    color: var(--rose-primary) !important;
+}
+
+.navbar .dropdown-menu .dropdown-item,
+.navbar .dropdown-menu a,
+.navbar .catselector-menu .dropdown-menu a {
+    border-radius: 12px !important;
+    padding: 8px 14px !important;
+    font-weight: 600 !important;
+    transition: background 0.18s ease, color 0.18s ease, transform 0.18s ease !important;
+}
+
+.navbar .dropdown-menu .dropdown-item:hover,
+.navbar .dropdown-menu .dropdown-item:focus,
+.navbar .dropdown-menu a:hover,
+.navbar .dropdown-menu a:focus,
+.navbar .catselector-menu .dropdown-menu a:hover {
+    background: var(--surface-dropdown-hover) !important;
+    color: var(--text-dropdown-hover) !important;
+}
+
+.navbar .dropdown-menu .dropdown-item:hover *,
+.navbar .dropdown-menu a:hover * {
+    color: var(--text-dropdown-hover) !important;
+}
+
+#edw-quick-menu, .drawer-toggler, button[data-toggler="drawers"] {
+    opacity: 0.25 !important;
+    transition: opacity 0.3s ease, transform 0.3s ease !important;
+}
+#edw-quick-menu:hover, .drawer-toggler:hover, button[data-toggler="drawers"]:hover {
+    opacity: 1 !important;
+    transform: scale(1.05);
+}
+
+/* ===========================
+   4C. DEADLINE PILL, HOLLOW RADIO, HOLLOW DIVE POMODORO & ZEN
+   =========================== */
+#celoe-deadline-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+    padding: 7px 15px;
+    border-radius: 999px;
+    background: rgba(20, 6, 12, 0.44);
+    border: 1px solid rgba(255, 198, 216, 0.35);
+    color: #FFFDF7;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    backdrop-filter: blur(8px);
+    transition: transform 0.2s ease, background 0.3s ease, border-color 0.3s ease;
+}
+
+#celoe-deadline-pill:hover {
+    transform: translateY(-2px);
+    background: rgba(20, 6, 12, 0.64);
+    border-color: var(--rose-light);
+}
+
+#celoe-deadline-pill.hollow-threat {
+    background: linear-gradient(135deg, rgba(190, 18, 60, 0.88) 0%, rgba(225, 29, 72, 0.85) 100%);
+    border: 1px solid #fecdd3;
+    color: #FFFDF7;
+    animation: hollowPulse 2s infinite ease-in-out;
+}
+
+.celoe-countdown-timer {
+    background: rgba(255, 255, 255, 0.16);
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-variant-numeric: tabular-nums;
+    font-weight: 800;
+    color: #ffd9e5;
+}
+
+#celoe-deadline-pill.hollow-threat .celoe-countdown-timer {
+    background: rgba(20, 6, 12, 0.55);
+    color: #ffe4e6;
+}
+
+#celoe-hollow-radio,
+#celoe-hollow-dive {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 13px;
+    border-radius: 16px;
+    background: rgba(20, 6, 12, 0.44);
+    border: 1px solid rgba(255, 198, 216, 0.32);
+    color: #FFFDF7;
+    backdrop-filter: blur(10px);
+    font-size: 0.76rem;
+    font-weight: 700;
+}
+
+#celoe-hollow-dive.diving {
+    border-color: #ff85a9;
+    box-shadow: 0 0 18px rgba(207, 79, 118, 0.45);
+}
+
+#celoe-hollow-dive.on-break {
+    border-color: #38a889;
+    box-shadow: 0 0 16px rgba(56, 168, 137, 0.4);
+}
+
+.celoe-mini-circle-btn {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 214, 227, 0.45);
+    background: linear-gradient(135deg, var(--rose-primary), var(--rose-dark));
+    color: #FFFDF7;
+    font-size: 0.7rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    transition: transform 0.18s ease, box-shadow 0.2s ease;
+}
+
+.celoe-mini-circle-btn:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 12px var(--rose-glow);
+}
+
+.celoe-mini-ghost-btn {
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 198, 216, 0.28);
+    color: #FFFDF7;
+    border-radius: 999px;
+    padding: 3px 9px;
+    font-size: 0.71rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.celoe-mini-ghost-btn:hover {
+    background: rgba(207, 79, 118, 0.35);
+}
+
+#celoe-dive-timer-text {
+    font-variant-numeric: tabular-nums;
+    font-weight: 800;
+    font-size: 0.82rem;
+    color: #ffd9e5;
+    min-width: 44px;
+    text-align: center;
+}
+
+#celoe-dive-streak-badge {
+    background: rgba(245, 158, 11, 0.24);
+    border: 1px solid rgba(251, 191, 36, 0.45);
+    color: #fde68a;
+    border-radius: 999px;
+    padding: 2px 8px;
+    font-size: 0.7rem;
+    font-weight: 800;
+}
+
+.celoe-radio-bars {
+    display: inline-flex;
+    align-items: flex-end;
+    gap: 2px;
+    height: 12px;
+}
+
+.celoe-radio-bars span {
+    width: 2.5px;
+    height: 100%;
+    background: #ff85a9;
+    border-radius: 999px;
+    transform: scaleY(0.35);
+    transition: transform 0.2s ease;
+}
+
+#celoe-hollow-radio.playing .celoe-radio-bars span:nth-child(1) { animation: radioWave 0.7s infinite ease-in-out; }
+#celoe-hollow-radio.playing .celoe-radio-bars span:nth-child(2) { animation: radioWave 0.55s infinite ease-in-out 0.15s; }
+#celoe-hollow-radio.playing .celoe-radio-bars span:nth-child(3) { animation: radioWave 0.8s infinite ease-in-out 0.3s; }
+
+#celoe-radio-vol {
+    width: 48px;
+    accent-color: #ff85a9;
+    cursor: pointer;
+}
+
+body.celoe-zen-mode .block_myoverview,
+body.celoe-zen-mode .celoe-announcement-card,
+body.celoe-zen-mode .celoe-ivory-heading,
+body.celoe-zen-mode a[href*="forum/view.php"],
+body.celoe-zen-mode #page-footer {
+    opacity: 0.22 !important;
+    filter: blur(2px) grayscale(0.25);
+    transition: opacity 0.4s ease, filter 0.4s ease;
+}
+
+body.celoe-zen-mode .block_myoverview:hover,
+body.celoe-zen-mode .celoe-announcement-card:hover,
+body.celoe-zen-mode #page-footer:hover {
+    opacity: 0.95 !important;
+    filter: none;
+}
+
+body.celoe-zen-mode .block_timeline,
+body.celoe-zen-mode #celoe-sticky-board {
+    border: 1.5px solid var(--rose-primary) !important;
+    box-shadow: 0 0 0 3px var(--rose-soft), 0 18px 46px rgba(24, 8, 15, 0.34) !important;
+}
+
+/* ===========================
+   4D. INTER-KNOT COMMAND PALETTE (ALT+K / CTRL+K)
+   =========================== */
+#celoe-cmd-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 10010;
+    background: rgba(14, 4, 9, 0.62);
+    backdrop-filter: blur(10px) saturate(130%);
+    -webkit-backdrop-filter: blur(10px) saturate(130%);
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 11vh 16px 24px 16px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.22s ease;
+}
+
+#celoe-cmd-backdrop.open {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+#celoe-cmd-modal {
+    width: 100%;
+    max-width: 580px;
+    background: var(--surface-dropdown);
+    border: 1px solid var(--border-rose);
+    border-radius: 24px;
+    box-shadow: 0 24px 64px rgba(14, 4, 9, 0.55), 0 0 0 1px rgba(255, 198, 216, 0.24);
+    overflow: hidden;
+    transform: translateY(-10px) scale(0.97);
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    color: var(--text-main);
+}
+
+#celoe-cmd-backdrop.open #celoe-cmd-modal {
+    transform: translateY(0) scale(1);
+}
+
+#celoe-cmd-input-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border-rose);
+}
+
+#celoe-cmd-input {
+    flex: 1;
+    background: transparent !important;
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    font-size: 0.96rem !important;
+    font-weight: 700 !important;
+    color: var(--text-main) !important;
+    font-family: inherit !important;
+}
+
+#celoe-cmd-input::placeholder {
+    color: var(--text-muted) !important;
+    opacity: 0.7;
+}
+
+#celoe-cmd-list {
+    max-height: 360px;
+    overflow-y: auto;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.celoe-cmd-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 14px;
+    border-radius: 14px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: background 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+}
+
+.celoe-cmd-item:hover,
+.celoe-cmd-item.selected {
+    background: var(--surface-dropdown-hover);
+    border-color: var(--border-rose);
+    transform: translateX(3px);
+}
+
+.celoe-cmd-tag {
+    font-size: 0.67rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--rose-soft);
+    color: var(--rose-primary);
+    border: 1px solid var(--border-rose);
+    flex-shrink: 0;
+}
+
+/* ===========================
+   5. HORIZONTAL AGENT DOSSIER CARD, MOOD & 3D GLASS TILT
+   =========================== */
+#celoe-char-card {
+    position: relative;
+    overflow: hidden;
+    background: var(--surface-panel) !important;
+    backdrop-filter: blur(22px) saturate(140%) !important;
+    -webkit-backdrop-filter: blur(22px) saturate(140%) !important;
+    border: 1px solid var(--border-glass) !important;
+    border-radius: 26px !important;
+    padding: 20px !important;
+    box-shadow: 0 14px 38px rgba(24, 8, 15, 0.24), 0 0 28px var(--dossier-glow), inset 0 1px 0 rgba(255, 255, 255, 0.35) !important;
+    display: flex;
+    align-items: stretch;
+    gap: 22px;
+    flex-wrap: wrap;
+    transform-style: preserve-3d;
+    will-change: transform;
+    transition: background 0.55s ease, border-color 0.4s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease !important;
+}
+
+#celoe-char-card:hover {
+    border-color: var(--dossier-accent) !important;
+    box-shadow: 0 18px 42px var(--dossier-glow) !important;
+}
+
+#celoe-char-sheen {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    border-radius: 26px;
+    opacity: 0;
+    background: radial-gradient(circle 280px at var(--sheen-x, 50%) var(--sheen-y, 50%), rgba(255, 253, 247, 0.20), transparent 75%);
+    transition: opacity 0.3s ease;
+    z-index: 2;
+}
+
+#celoe-char-card:hover #celoe-char-sheen {
+    opacity: 1;
+}
+
+#celoe-char-portrait-box {
+    width: 175px;
+    min-height: 220px;
+    border-radius: 20px;
+    overflow: hidden;
+    position: relative;
+    flex-shrink: 0;
+    border: 2px solid var(--dossier-accent);
+    box-shadow: 0 8px 24px var(--dossier-glow);
+    background: linear-gradient(160deg, #2a0d17 0%, #cf4f76 100%);
+    transition: border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+#celoe-char-portrait-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: var(--portrait-pos);
+    display: block;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#celoe-char-card:hover #celoe-char-portrait-box img {
+    transform: scale(1.04);
+}
+
+#celoe-char-name {
+    color: var(--text-main) !important;
+    font-weight: 800 !important;
+    font-size: 1.32rem !important;
+    letter-spacing: -0.02em;
+    margin: 0;
+    transition: color 0.45s ease;
+}
+
+.celoe-mood-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.celoe-mood-pill {
+    cursor: pointer;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    border: 1px solid var(--border-rose);
+    background: var(--surface-card);
+    color: var(--text-muted);
+    transition: all 0.2s ease;
+}
+
+.celoe-mood-pill:hover {
+    transform: translateY(-1px);
+    border-color: var(--dossier-accent);
+}
+
+.celoe-mood-pill.active {
+    background: var(--dossier-accent);
+    color: #FFFDF7 !important;
+    border-color: transparent;
+    box-shadow: 0 3px 10px var(--dossier-glow);
+}
+
+#celoe-char-quote-box {
+    background: var(--surface-card) !important;
+    border: 1px solid var(--border-rose) !important;
+    border-left: 4px solid var(--dossier-accent) !important;
+    border-radius: 16px !important;
+    padding: 11px 16px !important;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    transition: background 0.55s ease, border-color 0.35s ease;
+}
+
+#celoe-char-quote-box.urgent-quote {
+    border-left-color: #e11d48 !important;
+    border-color: rgba(225, 29, 72, 0.55) !important;
+}
+
+#celoe-char-quote {
+    color: var(--text-main) !important;
+    font-size: 0.86rem !important;
+    font-style: italic;
+    font-weight: 600;
+    margin: 0;
+    line-height: 1.45;
+    transition: opacity 0.2s ease, color 0.45s ease;
+}
+
+#celoe-char-specs-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(140px, 1fr));
+    gap: 10px;
+}
+
+@media (max-width: 820px) {
+    #celoe-char-portrait-box { width: 100%; height: 200px; }
+    #celoe-char-specs-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+.celoe-spec-cell,
+a.celoe-ik-link-card {
+    background: var(--surface-card) !important;
+    border: 1px solid var(--border-rose) !important;
+    border-radius: 14px !important;
+    padding: 9px 13px !important;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    text-decoration: none !important;
+    transition: background 0.55s ease, border-color 0.25s ease, transform 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+.celoe-spec-cell:hover,
+a.celoe-ik-link-card:hover {
+    border-color: var(--dossier-accent) !important;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px var(--dossier-glow) !important;
+}
+
+.celoe-spec-label {
+    font-size: 0.67rem !important;
+    font-weight: 800 !important;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--rose-primary) !important;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.celoe-spec-val {
+    font-size: 0.84rem !important;
+    font-weight: 700 !important;
+    color: var(--text-main) !important;
+    transition: color 0.45s ease;
+}
+
+.celoe-ik-desc {
+    font-size: 0.72rem !important;
+    font-weight: 500 !important;
+    color: var(--text-muted) !important;
+    opacity: 0.88;
+}
+
+.celoe-dossier-tab {
+    cursor: pointer;
+    padding: 5px 14px;
+    border-radius: 999px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    border: 1px solid var(--border-rose);
+    background: var(--surface-card);
+    color: var(--text-muted);
+    transition: all 0.2s ease;
+}
+
+.celoe-dossier-tab.active {
+    background: linear-gradient(135deg, var(--rose-primary), var(--rose-dark));
+    color: var(--ivory) !important;
+    border-color: transparent;
+    box-shadow: 0 4px 12px var(--rose-glow);
+}
+
+/* ===========================
+   6. IVORY HEADINGS & PILL LINKS
+   =========================== */
+.celoe-ivory-heading,
+#region-main-box h2,
+#region-main-box h3,
+#region-main h2,
+#region-main h3,
+.site-announcement h3,
+.site-announcement h4,
+#site-news-forum h2,
+#site-news-forum h3 {
+    color: var(--ivory) !important;
+    text-shadow: 0 2px 14px rgba(24, 8, 15, 0.92), 0 0 24px rgba(207, 79, 118, 0.45) !important;
+    font-weight: 800 !important;
+    letter-spacing: -0.02em !important;
+}
+
+#page-header .page-header-headings h1,
+.page-context-header .page-header-headings h1 {
+    display: none !important;
+}
+
+a[href*="forum/view.php"] {
+    background: linear-gradient(135deg, var(--rose-primary), var(--rose-dark)) !important;
+    color: var(--ivory) !important;
+    padding: 7px 18px !important;
+    border-radius: 999px !important;
+    font-size: 0.8rem !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.02em !important;
+    text-decoration: none !important;
+    border: 1px solid rgba(255, 214, 227, 0.35) !important;
+    box-shadow: 0 4px 16px var(--rose-glow) !important;
+    transition: all 0.25s ease !important;
+}
+
+a[href*="forum/view.php"]:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px var(--rose-glow) !important;
+}
+
+/* ===========================
+   7. FROSTED GLASS CONTAINERS
+   =========================== */
+#region-main-box .card,
+#region-main .block,
+#region-main .card,
+#block-region-fullwidth-top .block,
+#block-region-content .block,
+section.block_timeline,
+.block_timeline,
+.block_myoverview,
+#celoe-sticky-board {
+    background: var(--surface-panel) !important;
+    backdrop-filter: blur(22px) saturate(135%) !important;
+    -webkit-backdrop-filter: blur(22px) saturate(135%) !important;
+    border-radius: 24px !important;
+    border: 1px solid var(--border-glass) !important;
+    box-shadow: 0 12px 40px rgba(26, 8, 16, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.45) !important;
+    color: var(--text-main) !important;
+    transition: background 0.55s ease, border-color 0.55s ease, color 0.45s ease, opacity 0.4s ease, filter 0.4s ease !important;
+    animation: celoeFadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.block_timeline h2, .block_timeline h3, .block_timeline h4, .block_timeline h5,
+.block_myoverview h2, .block_myoverview h3, .block_myoverview h4, .block_myoverview h5,
+#celoe-sticky-board h3,
+.card h3, .card h4, .card h5, .card h6 {
+    color: var(--text-main) !important;
+    text-shadow: none !important;
+    font-weight: 800 !important;
+}
+
+.card p, .card small, .card span, .text-muted {
+    color: var(--text-muted) !important;
+}
+
+/* ===========================
+   8. VELVET DARK WHITE IVORY OVERRIDES
+   =========================== */
+body.celoe-velvet-dark .dashboard-card *,
+body.celoe-velvet-dark .block_myoverview .text-muted,
+body.celoe-velvet-dark .block_myoverview small,
+body.celoe-velvet-dark .block_myoverview span,
+body.celoe-velvet-dark .block_myoverview .progress-text,
+body.celoe-velvet-dark .block_timeline *,
+body.celoe-velvet-dark .edw-timeline-event-list-item *,
+body.celoe-velvet-dark .site-announcement .card *,
+body.celoe-velvet-dark #site-news-forum .card *,
+body.celoe-velvet-dark .celoe-announcement-card * {
+    color: var(--ivory) !important;
+}
+
+body.celoe-velvet-dark .block_timeline a:hover,
+body.celoe-velvet-dark .dashboard-card a.coursename:hover {
+    color: var(--rose-light) !important;
+}
+
+body.celoe-velvet-dark .badge {
+    background: rgba(207, 79, 118, 0.32) !important;
+    color: var(--ivory) !important;
+    border-color: rgba(255, 198, 216, 0.38) !important;
+}
+
+/* ===========================
+   9. LATEST ANNOUNCEMENTS (UNIFIED GLASS CARD)
+   =========================== */
+.site-announcement .card,
+#site-news-forum .card,
+.block_news_items .card,
+[class*="announcement"] .card,
+[class*="announcement"] .bg-white,
+.forumpost,
+.celoe-announcement-card {
+    background: var(--surface-card) !important;
+    background-color: var(--surface-card) !important;
+    backdrop-filter: blur(22px) saturate(135%) !important;
+    -webkit-backdrop-filter: blur(22px) saturate(135%) !important;
+    border-radius: 20px !important;
+    border: 1px solid var(--border-rose) !important;
+    border-left: 5px solid var(--rose-primary) !important;
+    box-shadow: 0 8px 24px rgba(26, 8, 16, 0.14) !important;
+    color: var(--text-main) !important;
+    margin-bottom: 12px !important;
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease, background 0.55s ease, opacity 0.4s ease, filter 0.4s ease !important;
+}
+
+.celoe-announcement-card > div,
+.celoe-announcement-card .card-body,
+.celoe-announcement-card .bg-white {
+    background: transparent !important;
+    background-color: transparent !important;
+}
+
+.site-announcement .card:hover,
+#site-news-forum .card:hover,
+.celoe-announcement-card:hover {
+    transform: translateX(6px) !important;
+    border-color: var(--rose-primary) !important;
+    box-shadow: 0 12px 30px rgba(207, 79, 118, 0.22) !important;
+}
+
+/* ===========================
+   10. COURSE OVERVIEW, BENTO CARDS & HOVER RING OVERLAY
+   =========================== */
+.block_myoverview {
+    padding: 28px !important;
+    margin-top: 26px !important;
+    margin-bottom: 28px !important;
+}
+
+.dashboard-card {
+    background: var(--surface-card) !important;
+    border-radius: 20px !important;
+    border: 1px solid var(--border-rose) !important;
+    padding: 10px !important;
+    box-shadow: 0 8px 24px rgba(26, 8, 16, 0.08) !important;
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease, background 0.55s ease !important;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-6px) !important;
+    border-color: var(--rose-primary) !important;
+    box-shadow: 0 18px 36px rgba(207, 79, 118, 0.26) !important;
+}
+
+.dashboard-card .card-img-top,
+.dashboard-card .dashboard-card-img {
+    border-radius: 14px !important;
+    overflow: hidden !important;
+    position: relative !important;
+    transition: transform 0.4s ease !important;
+}
+
+.dashboard-card:hover .dashboard-card-img {
+    transform: scale(1.02);
+}
+
+.celoe-course-hover-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(160deg, rgba(22, 7, 14, 0.78) 0%, rgba(158, 51, 84, 0.72) 100%);
+    backdrop-filter: blur(8px) saturate(140%);
+    -webkit-backdrop-filter: blur(8px) saturate(140%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    z-index: 3;
+    padding: 12px;
+    text-align: center;
+}
+
+.dashboard-card:hover .celoe-course-hover-overlay {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.celoe-ring-wrap {
+    position: relative;
+    width: 56px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.celoe-ring-wrap svg {
+    transform: rotate(-90deg);
+}
+
+.celoe-ring-pct {
+    position: absolute;
+    font-size: 0.76rem;
+    font-weight: 800;
+    color: #FFFDF7 !important;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6);
+}
+
+.celoe-overlay-tag {
+    font-size: 0.67rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #ffd9e5 !important;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 198, 216, 0.38);
+    padding: 3px 10px;
+    border-radius: 999px;
+}
+
+/* ===========================
+   11. EDITORIAL TIMELINE
+   =========================== */
+.block_timeline {
+    padding: 28px !important;
+    margin-top: 26px !important;
+    margin-bottom: 26px !important;
+}
+
+.block_timeline .list-group-item,
+.edw-timeline-event-list-item {
+    background: var(--surface-card) !important;
+    border: 1px solid var(--border-rose) !important;
+    border-radius: 18px !important;
+    margin-bottom: 12px !important;
+    padding: 16px 20px !important;
+    box-shadow: 0 4px 16px rgba(26, 8, 16, 0.05) !important;
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease, background 0.55s ease !important;
+}
+
+.block_timeline .list-group-item:hover,
+.edw-timeline-event-list-item:hover {
+    transform: translateX(6px) !important;
+    border-color: var(--rose-primary) !important;
+    box-shadow: 0 10px 24px rgba(207, 79, 118, 0.18) !important;
+}
+
+.celoe-timeline-highlight {
+    border-color: var(--rose-primary) !important;
+    box-shadow: 0 0 0 3px var(--rose-glow), 0 12px 28px rgba(207, 79, 118, 0.32) !important;
+    transform: translateX(8px) !important;
+}
+
+/* ===========================
+   12. STICKY NOTES BOARD & VAULT
+   =========================== */
+#celoe-sticky-board {
+    padding: 28px !important;
+    margin-top: 24px !important;
+    margin-bottom: 36px !important;
+    box-sizing: border-box;
+}
+
+#celoe-sticky-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+    gap: 16px;
+    margin-top: 18px;
+}
+
+.celoe-note-item {
+    --note-accent: #cf4f76;
+    --note-tint: rgba(207, 79, 118, 0.08);
+    background: linear-gradient(165deg, var(--surface-card) 0%, var(--note-tint) 100%) !important;
+    border: 1px solid var(--border-rose) !important;
+    border-top: 5px solid var(--note-accent) !important;
+    border-radius: 20px !important;
+    padding: 16px 18px !important;
+    box-shadow: 0 8px 22px rgba(26, 8, 16, 0.08) !important;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    position: relative;
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.celoe-note-item:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 30px rgba(207, 79, 118, 0.22) !important;
+}
+
+.celoe-note-item[data-color="amber"] { --note-accent: #e59838; --note-tint: rgba(229, 152, 56, 0.11); }
+.celoe-note-item[data-color="lavender"] { --note-accent: #9b6bce; --note-tint: rgba(155, 107, 206, 0.11); }
+.celoe-note-item[data-color="mint"] { --note-accent: #38a889; --note-tint: rgba(56, 168, 137, 0.11); }
+
+.celoe-note-title-input {
+    background: transparent !important;
+    border: none !important;
+    border-bottom: 1px dashed var(--border-rose) !important;
+    border-radius: 0 !important;
+    padding: 2px 0 6px 0 !important;
+    font-size: 0.96rem !important;
+    font-weight: 800 !important;
+    color: var(--text-main) !important;
+    width: 100%;
+    outline: none !important;
+}
+
+.celoe-note-body-input {
+    background: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+    font-size: 0.85rem !important;
+    font-weight: 500 !important;
+    line-height: 1.55 !important;
+    color: var(--text-main) !important;
+    width: 100%;
+    min-height: 98px;
+    resize: vertical;
+    outline: none !important;
+    font-family: inherit !important;
+}
+
+.celoe-note-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.85);
+    cursor: pointer;
+    padding: 0;
+    transition: transform 0.18s ease;
+}
+
+.celoe-note-dot:hover { transform: scale(1.25); }
+
+.celoe-note-icon-btn {
+    background: var(--rose-soft) !important;
+    border: 1px solid var(--border-rose) !important;
+    color: var(--text-main) !important;
+    border-radius: 999px !important;
+    padding: 4px 11px !important;
+    font-size: 0.72rem !important;
+    font-weight: 700 !important;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.celoe-note-icon-btn:hover,
+.celoe-note-icon-btn.pinned {
+    background: var(--rose-primary) !important;
+    color: var(--ivory) !important;
+}
+
+/* ===========================
+   13. UNIFIED ROSE PILL BUTTONS, TABS & INPUTS
+   =========================== */
+#page-content .btn-outline-secondary:not(.dropdown-toggle),
+#page-content .btn-outline-primary:not(.dropdown-toggle),
+#page-content .btn-primary:not(.dropdown-toggle),
+#page-content a.btn,
+#page-content button.btn:not(.dropdown-toggle):not(.close):not(.celoe-note-icon-btn):not(.celoe-note-dot):not(.celoe-kamanosuke-action),
+.dashboard-card .btn,
+.block_timeline .btn:not(.dropdown-toggle) {
+    background: linear-gradient(135deg, var(--rose-primary) 0%, var(--rose-dark) 100%) !important;
+    border: 1px solid rgba(255, 214, 227, 0.35) !important;
+    color: var(--ivory) !important;
+    border-radius: 999px !important;
+    font-weight: 700 !important;
+    font-size: 0.8rem !important;
+    padding: 7px 18px !important;
+    box-shadow: 0 4px 14px rgba(207, 79, 118, 0.28) !important;
+    transition: all 0.22s ease !important;
+    text-decoration: none !important;
+    display: inline-block;
+}
+
+#page-content a.btn:hover,
+#page-content button.btn:not(.dropdown-toggle):not(.close):not(.celoe-note-icon-btn):not(.celoe-note-dot):not(.celoe-kamanosuke-action):hover,
+.dashboard-card .btn:hover,
+.block_timeline .btn:not(.dropdown-toggle):hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 8px 20px var(--rose-glow) !important;
+    filter: brightness(1.06);
+}
+
+.block_timeline .form-control,
+.block_myoverview .form-control {
+    background: var(--surface-input) !important;
+    border: 1px solid var(--border-rose) !important;
+    color: var(--text-main) !important;
+    border-radius: 999px !important;
+    font-size: 0.84rem !important;
+    padding: 8px 18px !important;
+    outline: none;
+}
+
+.progress {
+    height: 7px !important;
+    background-color: var(--rose-soft) !important;
+    border-radius: 999px !important;
+    overflow: hidden !important;
+}
+
+.progress-bar {
+    background: linear-gradient(90deg, var(--rose-dark) 0%, var(--rose-primary) 55%, var(--rose-light) 100%) !important;
+    border-radius: 999px !important;
+    height: 100%;
+}
+
+.badge {
+    background: var(--rose-soft) !important;
+    color: var(--rose-primary) !important;
+    border: 1px solid var(--border-rose) !important;
+    border-radius: 999px !important;
+    padding: 4px 10px !important;
+    font-weight: 700 !important;
+    font-size: 0.74rem;
+    display: inline-block;
+}
+
+.coursename,
+#region-main a:not(.btn):not(.nav-link) {
+    color: var(--text-main) !important;
+    font-weight: 700 !important;
+    transition: color 0.2s ease !important;
+}
+
+.coursename:hover,
+#region-main a:not(.btn):not(.nav-link):hover {
+    color: var(--rose-primary) !important;
+}
+
+/* ===========================
+   14. KAMANOSUKE CORNER COMPANION & PETALS
+   =========================== */
+#celoe-kamanosuke-companion {
+    position: fixed;
+    bottom: 22px;
+    right: 22px;
+    z-index: 9990;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+    pointer-events: none;
+}
+
+#celoe-kamanosuke-bubble {
+    pointer-events: auto;
+    max-width: 295px;
+    background: var(--surface-dropdown);
+    backdrop-filter: blur(20px) saturate(145%);
+    -webkit-backdrop-filter: blur(20px) saturate(145%);
+    border: 1px solid var(--border-rose);
+    border-radius: 20px 20px 6px 20px;
+    padding: 12px 14px;
+    box-shadow: 0 14px 34px rgba(20, 6, 12, 0.34);
+    color: var(--text-main);
+    font-size: 0.78rem;
+    line-height: 1.45;
+    transform-origin: bottom right;
+    transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background 0.45s ease;
+}
+
+#celoe-kamanosuke-bubble.hidden {
+    opacity: 0;
+    transform: scale(0.85) translateY(8px);
+    pointer-events: none;
+}
+
+#celoe-kamanosuke-btn {
+    pointer-events: auto;
+    width: 58px;
+    height: 58px;
+    border-radius: 20px;
+    background: linear-gradient(145deg, rgba(36, 12, 23, 0.92), rgba(158, 51, 84, 0.88));
+    border: 2px solid rgba(255, 198, 216, 0.55);
+    box-shadow: 0 10px 28px rgba(207, 79, 118, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px;
+    animation: kamanosukeFloat 3.4s ease-in-out infinite;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    position: relative;
+}
+
+#celoe-kamanosuke-btn:hover {
+    border-color: var(--rose-light);
+    box-shadow: 0 14px 34px rgba(255, 133, 169, 0.65);
+}
+
+#celoe-kamanosuke-btn.bouncing {
+    animation: kamanosukeBounce 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.celoe-kamanosuke-action {
+    background: var(--rose-soft);
+    border: 1px solid var(--border-rose);
+    color: var(--text-main);
+    border-radius: 999px;
+    padding: 3px 10px;
+    font-size: 0.69rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.18s ease;
+}
+
+.celoe-kamanosuke-action:hover {
+    background: var(--rose-primary);
+    color: var(--ivory);
+}
+
+.celoe-kamanosuke-action.is-off { opacity: 0.62; }
+
+.celoe-rose-petal {
+    position: fixed;
+    top: -20px;
+    pointer-events: none;
+    z-index: 9999;
+    user-select: none;
+    animation: celoePetalFall var(--fall-dur, 3.6s) cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+    filter: drop-shadow(0 2px 6px rgba(207, 79, 118, 0.45));
+}
+
+/* ===========================
+   15. ACCESSIBILITY WIDGET & FOOTER
+   =========================== */
+.celoe-a11y-themed {
+    filter: var(--a11y-filter) !important;
+    transition: transform 0.25s ease, filter 0.25s ease !important;
+}
+
+#page-footer {
+    background: rgba(22, 8, 14, 0.88) !important;
+    backdrop-filter: blur(18px) !important;
+    border-top: 1px solid rgba(255, 192, 211, 0.25) !important;
+    color: #f3d5df !important;
+}
+
+#page-footer p, #page-footer div, #page-footer span, #page-footer h3, #page-footer h4 {
+    color: #f3d5df !important;
+}
+
+#page-footer a {
+    color: var(--rose-light) !important;
+}
+
+body:not(.editing) .block_html:last-of-type {
+    display: none !important;
+}

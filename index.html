@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | CeLOE RemUI Glass Overhaul</title>
+    <link rel="stylesheet" href="src/styles.css">
+    <style>
+        /* Layout dasar simulasi grid Moodle RemUI agar demo lokal proporsional */
+        * { box-sizing: border-box; }
+        body { margin: 0; min-height: 100vh; color: #2a0d17; }
+        .navbar.fixed-top {
+            position: fixed; top: 0; left: 0; right: 0; height: 64px; z-index: 1030;
+            display: flex; align-items: center; justify-content: space-between; padding: 0 28px;
+        }
+        .nav-group { display: flex; align-items: center; gap: 16px; }
+        .navbar-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+        .primary-navigation .navigation { display: flex; list-style: none; margin: 0; padding: 0; gap: 8px; }
+        .nav-link { text-decoration: none; display: inline-block; font-size: 0.88rem; }
+        #page-wrapper { max-width: 1170px; margin: 0 auto; padding: 0 15px 40px; }
+        .course-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 18px; margin-top: 18px; }
+        .dashboard-card-img { height: 140px; background: linear-gradient(135deg, #cf4f76 0%, #3b1222 100%); }
+        .card-body { padding: 14px 6px 6px; }
+        .coursename { display: block; font-size: 1rem; margin-bottom: 6px; text-decoration: none; }
+        .progress { margin: 10px 0 6px; }
+        .edw-timeline-event-list-item { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+        #page-footer { padding: 28px; text-align: center; margin-top: 40px; }
+    </style>
+</head>
+<body>
+    <!-- Mockup Navbar RemUI -->
+    <nav class="navbar fixed-top">
+        <div class="nav-group">
+            <a href="#" class="navbar-brand">
+                <img src="https://media.tenor.com/fc4WBHISEP0AAAAM/yuzuha-smug-yuzuha-zzz.gif" alt="Brand Logo">
+                <span>CeLOE LMS</span>
+            </a>
+            <div class="primary-navigation">
+                <ul class="navigation">
+                    <li class="nav-item"><a href="#" class="nav-link">Home</a></li>
+                    <li class="nav-item"><a href="#" class="nav-link active">Dashboard</a></li>
+                    <li class="nav-item"><a href="#" class="nav-link">My courses</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="nav-group">
+            <span class="nav-link">Student Explorer</span>
+        </div>
+    </nav>
+
+    <!-- Mockup Konten Utama Moodle -->
+    <div id="page">
+        <div id="page-wrapper">
+            <div id="region-main-box">
+                <div id="region-main">
+
+                    <!-- Mockup Latest Announcements -->
+                    <section class="site-announcement" style="margin-bottom: 24px;">
+                        <h3>Latest announcements</h3>
+                        <div class="card celoe-announcement-card" style="padding: 16px 20px;">
+                            <h5 style="margin: 0 0 6px;">[INFO] Pemeliharaan Server Akademik Akhir Pekan</h5>
+                            <p style="margin: 0; font-size: 0.86rem;">Akses portal pembelajaran akan mengalami jeda singkat pada pukul 01:00 - 03:00 WIB.</p>
+                        </div>
+                    </section>
+
+                    <!-- Mockup Course Overview -->
+                    <section class="block_myoverview">
+                        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+                            <h3 style="margin: 0;">Course overview</h3>
+                            <input type="text" class="form-control" placeholder="Search courses..." style="max-width: 240px;">
+                        </div>
+                        <div class="course-grid">
+                            <div class="dashboard-card">
+                                <div class="dashboard-card-img"></div>
+                                <div class="card-body">
+                                    <span class="badge">IF-2026</span>
+                                    <a href="#course-1" class="coursename" style="margin-top: 8px;">Kecerdasan Buatan & Sistem Fuzzy</a>
+                                    <div class="progress"><div class="progress-bar" style="width: 78%;"></div></div>
+                                    <small class="progress-text">78% Course Completed</small>
+                                </div>
+                            </div>
+                            <div class="dashboard-card">
+                                <div class="dashboard-card-img" style="background: linear-gradient(135deg, #9e3354 0%, #1e0a12 100%);"></div>
+                                <div class="card-body">
+                                    <span class="badge">IF-2026</span>
+                                    <a href="#course-2" class="coursename" style="margin-top: 8px;">Rekayasa Perangkat Lunak Web</a>
+                                    <div class="progress"><div class="progress-bar" style="width: 92%;"></div></div>
+                                    <small class="progress-text">92% Course Completed</small>
+                                </div>
+                            </div>
+                            <div class="dashboard-card">
+                                <div class="dashboard-card-img" style="background: linear-gradient(135deg, #cf4f76 0%, #6e3b4d 100%);"></div>
+                                <div class="card-body">
+                                    <span class="badge">IF-2026</span>
+                                    <a href="#course-3" class="coursename" style="margin-top: 8px;">Keamanan Jaringan & Threat Modelling</a>
+                                    <div class="progress"><div class="progress-bar" style="width: 45%;"></div></div>
+                                    <small class="progress-text">45% Course Completed</small>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Mockup Timeline -->
+                    <section class="block_timeline">
+                        <h3 style="margin: 0 0 16px;">Timeline</h3>
+                        <div data-region="event-list-content">
+                            <h5 data-region="event-list-group-date" style="margin: 0 0 10px;">Tomorrow</h5>
+                            <div class="edw-timeline-event-list-item">
+                                <div>
+                                    <a href="#task-1">Assignment 3: Analisis Arsitektur Sistem</a>
+                                    <div style="font-size: 0.78rem; margin-top: 4px;" class="text-muted">23:59 • Rekayasa Perangkat Lunak Web</div>
+                                </div>
+                                <a href="#submit" class="btn">Add submission</a>
+                            </div>
+                        </div>
+                    </section>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer id="page-footer">
+        <p style="margin: 0; font-size: 0.84rem;">CeLOE Glassmorphism Overhaul • Client-Side UI Engineering Demo</p>
+    </footer>
+
+    <script src="src/config.js"></script>
+    <script src="src/main.js"></script>
+</body>
+</html>
