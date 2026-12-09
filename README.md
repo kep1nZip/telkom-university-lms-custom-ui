@@ -10,7 +10,7 @@
 [![Web Audio API](https://img.shields.io/badge/Audio-Web_Audio_Synth-9E3354?style=for-the-badge)](#)
 [![Zero Dependencies](https://img.shields.io/badge/Dependencies-0-38A889?style=for-the-badge)](#)
 
-[**🌐 Live Demo**](https://telkom-university-lms-custom-ui.pages.dev/) • [**📥 LMS Installation**](../docs/INSTALLATION.md) • [**✨ Features & Architecture**](../docs/FEATURES.md) • [**⚙️ Configuration**](../docs/CONFIGURATION.md)
+[**🌐 Live Demo**](https://telkom-university-lms-custom-ui.pages.dev/) • [**📥 LMS Installation**](./docs/INSTALLATION.md) • [**✨ Features & Architecture**](./docs/FEATURES.md) • [**⚙️ Configuration**](./docs/CONFIGURATION.md)
 
 </div>
 
