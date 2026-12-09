@@ -82,3 +82,21 @@ telkom-university-lms-custom-ui/
 ├── assets/                 # Wallpapers & showcase screenshots
 ├── index.html              # Standalone Moodle RemUI DOM mockup (deployed on Cloudflare Pages)
 └── README.md
+```
+
+---
+
+## 🛠️ Local Development
+
+```bash
+git clone [https://github.com/kep1nZip/telkom-university-lms-custom-ui.git](https://github.com/kep1nZip/telkom-university-lms-custom-ui.git)
+cd telkom-university-lms-custom-ui
+```
+
+Open `index.html` with **VS Code Live Server** or any local static server (`npx serve .`).
+
+---
+
+<div align="center">
+  <sub>Engineered by <a href="https://github.com/kep1nZip">kep1nZip</a> • Creative Frontend & Browser Engineering</sub>
+</div>

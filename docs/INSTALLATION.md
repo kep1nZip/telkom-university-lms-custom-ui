@@ -1,5 +1,3 @@
----
-
 ### 2. `docs/INSTALLATION.md` (Panduan Pemasangan di CeLOE / Moodle)
 
 ```markdown
